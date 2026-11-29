@@ -1,0 +1,63 @@
+{
+  "name": "@tachec/dsh-skills-manage",
+  "version": "1.2.0",
+  "description": "Manage installed Skills in DSH: automatically scan default and custom skill roots, create, import directories by drag-and-drop or browsing, edit, enable, disable, delete, and show an optional sidebar shortcut.",
+  "license": "MIT",
+  "author": "tachec",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tachec/dsh-skills-manage.git"
+  },
+  "homepage": "https://github.com/tachec/dsh-skills-manage#readme",
+  "bugs": {
+    "url": "https://github.com/tachec/dsh-skills-manage/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js",
+    "test": "node test/host-smoke.mjs && node test/client-render-smoke.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "skills",
+    "skill-manager",
+    "settings"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.2-rc.1 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}
