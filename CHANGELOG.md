@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.2
+
+- Plugin documentation now uses the same two-README layout as
+  `dsh-mcp-manage`: `README.md` is Chinese and `README.en.md` is English. The
+  separate `docs/DETAIL.md` / `docs/DETAIL.zh.md` documents and their
+  `meta.detail` declarations are gone, so the plugin page shows the README.
+- `files` now ships `assets`, so the screenshots the README references exist in
+  the published tarball instead of only in the repository.
+- `exports` now publishes `./package.json`, so a resolver without Loader
+  internals can locate the manifest with `resolve('<package>/package.json')`.
+- Added `.gitignore` so `node_modules/`, logs, and the local preference file
+  cannot be committed by accident, and `.gitattributes` to keep line endings
+  stable across the repository, a fresh checkout, and the published tarball.
+
 ## 1.2.1
 
 - Fixed: the client bundle now registers under the manifest package name
