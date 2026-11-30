@@ -17,7 +17,7 @@
  */
 
 window.__ModuleLoader__.load({
-  id: 'dsh-skills-manage',
+  id: '@tachec/dsh-skills-manage',
   factory: (require) => {
     const module = { exports: {} }
     const exports = module.exports

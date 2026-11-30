@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.1
+
+- Fixed: the client bundle now registers under the manifest package name
+  `@tachec/dsh-skills-manage` instead of the unscoped `dsh-skills-manage`. The
+  browser module system matches a factory to its boot-graph row by resolved
+  package name, so 1.2.0 loaded but left the row unregistered and the page
+  reported `loaded without registering "@tachec/dsh-skills-manage" via
+  __ModuleLoader__.load`.
+- The client render smoke test now compares the registration id with the package
+  name from `package.json` instead of a hard-coded alias, so the same rename
+  cannot pass CI again.
+
 ## 1.2.0
 
 - Published to npm as `@tachec/dsh-skills-manage`; the bundle row now uses the scoped package name.

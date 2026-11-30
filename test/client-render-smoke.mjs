@@ -3,6 +3,8 @@
 // references in the render paths fail here instead of in the settings panel.
 // Run: node test/client-render-smoke.mjs
 
+import { readFile } from 'node:fs/promises'
+
 let hookIndex = 0
 let stateInjection = undefined
 
@@ -52,8 +54,12 @@ const moduleUrl = new URL('../client.js', import.meta.url).href
 await import(moduleUrl)
 
 const registration = globalThis.__smRegistration
-if (registration === undefined || registration.id !== 'dsh-skills-manage') {
-  throw new Error('client bundle did not register under the right id')
+// The browser module id must be the manifest package name: client-modules
+// matches a factory to its graph row by resolved package name, and a short
+// alias never registers, so the row fails with "loaded without registering".
+const { name: packageName } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
+if (registration === undefined || registration.id !== packageName) {
+  throw new Error(`client bundle registered "${registration?.id}", expected package name "${packageName}"`)
 }
 
 let dictionary = {}
