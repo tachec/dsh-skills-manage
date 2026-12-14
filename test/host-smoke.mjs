@@ -195,6 +195,29 @@ const call = async (payload) => {
   connection.admit = () => ({ peer: { principal: { kind: 'owner' } } })
 }
 
+// --- the admitted Peer the host hands the handler --------------------------
+
+{
+  // A 0.3.0 host admits the route and passes the Peer as the handler's
+  // trailing argument; the handler reuses it instead of admitting again.
+  connection.admit = () => ({ rejection: 401 })
+  const owner = fakeResponse()
+  await route.handler(fakeRequest(), owner, { principal: { kind: 'owner' } })
+  const ownerResult = owner.result()
+  check('an owner Peer skips in-handler admission', () => {
+    assert.equal(ownerResult.status, 200)
+    assert.equal(ownerResult.json.ok, true)
+  })
+  const other = fakeResponse()
+  await route.handler(fakeRequest(), other, { principal: { kind: 'guest' } })
+  const otherResult = other.result()
+  check('a non-owner Peer is refused', () => {
+    assert.equal(otherResult.status, 403)
+    assert.equal(otherResult.json.error, 'not-owner')
+  })
+  connection.admit = () => ({ peer: { principal: { kind: 'owner' } } })
+}
+
 // --- assertions ------------------------------------------------------------
 
 const snapshot = await call()

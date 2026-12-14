@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.1
+
+- Fixed: Settings actions failed with `not-admitted` on DSH 0.3.0-rc.2. The
+  Host admits the route and passes the admitted Peer to the handler as its
+  trailing argument; the handler now reuses that Peer (requiring the owner
+  principal) instead of admitting the same request a second time. Hosts
+  without the Peer argument keep the `connection.admit()` and
+  `authorizeIndex()` fallbacks.
+
 ## 1.3.0
 
 - Added: DeepSeek Harness 0.3.x support. The API route now authenticates
