@@ -54,16 +54,16 @@ const fakeSkills = {
   },
 }
 
+/** The host request gate: `admit` on 0.2.3+, `authorizeIndex` before it. */
+const connection = {
+  admit: () => ({ peer: { principal: { kind: 'owner' } } }),
+}
+
 const ctx = {
   get(name) {
     if (name === 'skills') return fakeSkills
     if (name === 'workingDirectory') return { defaultDirectory: process.cwd() }
-    if (name === 'connection') {
-      return {
-        // Report the request as already authorized so handle() answers.
-        authorizeIndex: () => true,
-      }
-    }
+    if (name === 'connection') return connection
     throw new Error(`no service ${name}`)
   },
   webServer: {
@@ -160,6 +160,39 @@ const call = async (payload) => {
   const response = fakeResponse()
   await route.handler(fakeRequest(payload === undefined ? {} : { method: 'POST', body: payload }), response)
   return response.result()
+}
+
+// --- the host request gate ------------------------------------------------
+
+{
+  // A 0.2.3+ host refuses with `{ rejection }` after its own source and
+  // credential checks; the bundle answers with that status.
+  connection.admit = () => ({ rejection: 403 })
+  const response = fakeResponse()
+  await route.handler(fakeRequest(), response)
+  const refused = response.result()
+  check('a refused admission owns the response', () => {
+    assert.equal(refused.status, 403)
+    assert.equal(refused.json.error, 'not-admitted')
+  })
+
+  // A host that still publishes `authorizeIndex` keeps working.
+  delete connection.admit
+  connection.authorizeIndex = (request, res) => {
+    res.statusCode = 401
+    res.setHeader('content-type', 'text/plain')
+    res.end('denied')
+    return false
+  }
+  const legacy = fakeResponse()
+  await route.handler(fakeRequest(), legacy)
+  check('a legacy auth refusal still owns the response', () => {
+    assert.equal(legacy.statusCode, 401)
+    assert.equal(legacy.body, 'denied')
+  })
+
+  delete connection.authorizeIndex
+  connection.admit = () => ({ peer: { principal: { kind: 'owner' } } })
 }
 
 // --- assertions ------------------------------------------------------------

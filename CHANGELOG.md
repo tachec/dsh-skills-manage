@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.0
+
+- Added: DeepSeek Harness 0.3.x support. The API route now authenticates
+  through `connection.admit()`, the request gate DSH 0.2.3 introduced, and
+  keeps the older `connection.authorizeIndex()` path so one bundle still
+  serves 0.2.x.
+- Added: `engines.dsh` declares both supported lines:
+  `>=0.2.2-rc.1 <0.3.0 || ^0.3.0-rc.2`.
+- Fixed: every management request answered `503 host-auth-unavailable` on DSH
+  0.2.3 and later, because `connection.authorizeIndex()` was removed. The gate
+  now reports the Host's own rejection status (`401`, `403`, or `503`).
+
 ## 1.2.2
 
 - Plugin documentation now uses the same two-README layout as

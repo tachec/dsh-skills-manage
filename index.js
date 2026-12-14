@@ -909,7 +909,30 @@ function sameOrigin(request, writing) {
   }
 }
 
-/** Bind the host's signed browser-session authentication to this route. */
+/**
+ * The request as `connection.admit` reads it: headers, the socket, and an
+ * absolute `url`, because the incoming request carries only a path.
+ */
+function admissionFacts(request) {
+  const host = request.headers.host ?? 'localhost'
+  const scheme = request.socket?.encrypted === true ? 'https' : 'http'
+  let url
+  try {
+    url = new URL(request.url ?? '/', `${scheme}://${host}`).href
+  } catch {
+    url = `${scheme}://localhost/`
+  }
+  return { method: request.method ?? 'GET', headers: request.headers, socket: request.socket, url }
+}
+
+/**
+ * Bind the host's browser-session authentication to this route.
+ *
+ * DSH 0.2.3 replaced `connection.authorizeIndex` with `connection.admit`,
+ * which answers `{ peer }` or `{ rejection }` after the host's own source and
+ * credential checks. The older call stays for hosts that still publish it, so
+ * one bundle serves both lines.
+ */
 function authorized(ctx, request, response) {
   let connection
   try {
@@ -917,11 +940,26 @@ function authorized(ctx, request, response) {
   } catch {
     connection = undefined
   }
-  if (connection === undefined || typeof connection.authorizeIndex !== 'function') {
+  if (connection === undefined) {
     sendJson(response, 503, { ok: false, error: 'host-auth-unavailable' })
     return false
   }
-  return connection.authorizeIndex(request, response) !== false
+  if (typeof connection.admit === 'function') {
+    let answer
+    try {
+      answer = connection.admit(admissionFacts(request))
+    } catch {
+      answer = { rejection: 403 }
+    }
+    if (typeof answer?.rejection !== 'number') return true
+    sendJson(response, answer.rejection, { ok: false, error: 'not-admitted' })
+    return false
+  }
+  if (typeof connection.authorizeIndex === 'function') {
+    return connection.authorizeIndex(request, response) !== false
+  }
+  sendJson(response, 503, { ok: false, error: 'host-auth-unavailable' })
+  return false
 }
 
 async function handle(ctx, request, response) {
