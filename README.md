@@ -2,7 +2,7 @@
 
 **中文** · [English](README.en.md)
 
-在 DeepSeek Harness（dsh）的「设置 → Skills」集中管理本机已安装的 Skills，可选在左侧栏放一个快捷入口。插件自动扫描默认技能目录和自定义存储目录，DSH 监听文件变化并自动刷新会话技能目录。
+在 DeepSeek Harness（dsh）的「设置 → Skill管理器」集中管理本机已安装的 Skills，可选在左侧栏放一个快捷入口。插件自动扫描默认技能目录和自定义存储目录，DSH 监听文件变化并自动刷新会话技能目录。
 
 ![技能清单](assets/screenshot-1.jpg)
 ![导入技能目录](assets/screenshot-2.jpg)
@@ -14,7 +14,7 @@
 - 新建、编辑、启用、停用、删除技能。
 - 把完整技能目录拖进导入窗口，或用目录选择器挑一个，连同资源文件一起导入。
 - 为新建技能设置自定义存储目录。
-- 在左侧栏显示或隐藏 Skills 快捷入口。
+- 在左侧栏显示或隐藏 Skill管理器快捷入口。
 
 ### 能看到什么
 
@@ -87,7 +87,7 @@ dsh plugin --profile web add @tachec/dsh-skills-manage
 
 > Desktop 的 `desktop` profile 由桌面端托管，CLI 不允许直接修改；请在侧栏的 **插件** 页里安装。
 
-安装后页面出现在 **设置 → Skills**；左侧栏快捷入口默认显示，可在页面上关闭。
+安装后页面出现在 **设置 → Skill管理器**；左侧栏快捷入口默认显示，可在页面上关闭。
 
 ## 存储目录
 
@@ -101,7 +101,7 @@ dsh plugin --profile web add @tachec/dsh-skills-manage
 
 ## 左侧栏快捷入口
 
-页面上的开关控制是否在左侧栏显示 Skills 图标。开关状态保存在 `~/.dsh/dsh-skills-manage/preferences.json`，同时用 `localStorage` 做启动时的同步兜底，避免刷新瞬间图标闪烁。关闭快捷入口不影响「设置 → Skills」入口。
+页面上的开关控制是否在左侧栏显示 Skill管理器入口。开关状态保存在 `~/.dsh/dsh-skills-manage/preferences.json`，同时用 `localStorage` 做启动时的同步兜底，避免刷新瞬间图标闪烁。关闭快捷入口不影响「设置 → Skill管理器」入口。
 
 ## 安全
 

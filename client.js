@@ -1,7 +1,7 @@
 /**
  * dsh-skills-manage — browser half.
  *
- * A Settings section (Settings → Skills) that manages every skill installed on
+ * A Settings section (Settings → Skill Manager) that manages every skill installed on
  * this machine:
  *
  *   - the merged inventory (scanned roots plus the live catalog), with source,
@@ -62,8 +62,8 @@ window.__ModuleLoader__.load({
     // =========================================================================
 
     const zh = {
-      nav: 'Skills',
-      title: 'Skills管理',
+      nav: 'Skill管理器',
+      title: 'Skill管理器',
       lead: '集中管理本机已安装的 Skills：自动扫描默认技能目录和自定义存储目录，展示来源、路径与启停状态；支持新建、拖拽或浏览目录导入、编辑、启用、停用和删除。停用的 Skills 不会进入后续模型技能目录，也不能被加载到上下文中；文件变更由 DSH 自动监听并刷新目录。',
       refresh: '刷新',
       create: '新建技能',
@@ -75,8 +75,8 @@ window.__ModuleLoader__.load({
       'summary.enabled': '{count} 个已启用',
       'summary.disabled': '{count} 个已停用',
       'summary.warning': '{count} 条提示',
-      'pref.shortcut': '在左侧栏显示 Skills 快捷入口',
-      'pref.shortcut.hint': '关闭后仍可从「设置 → Skills」打开本页。',
+      'pref.shortcut': '在左侧栏显示 Skill管理器 快捷入口',
+      'pref.shortcut.hint': '关闭后仍可从「设置 → Skill管理器」打开本页。',
       'pref.store': '自定义存储目录',
       'pref.store.hint': '新建和导入的技能默认保存在这里。留空则使用用户技能目录。',
       'pref.store.save': '保存目录',
@@ -172,8 +172,8 @@ window.__ModuleLoader__.load({
     }
 
     const en = {
-      nav: 'Skills',
-      title: 'Skill manager',
+      nav: 'Skill Manager',
+      title: 'Skill Manager',
       lead: 'Manage installed Skills: automatically scan the default skill roots and custom store directory, then create, import directories by dragging or browsing, edit, enable, disable, and delete them. Disabled Skills are excluded from subsequent model catalogs and cannot be loaded into context. DSH watches the files and refreshes the catalog automatically.',
       refresh: 'Refresh',
       create: 'New skill',
@@ -185,8 +185,8 @@ window.__ModuleLoader__.load({
       'summary.enabled': '{count} enabled',
       'summary.disabled': '{count} disabled',
       'summary.warning': '{count} warnings',
-      'pref.shortcut': 'Show a Skills shortcut in the left sidebar',
-      'pref.shortcut.hint': 'The page stays reachable from Settings → Skills.',
+      'pref.shortcut': 'Show a Skill Manager shortcut in the left sidebar',
+      'pref.shortcut.hint': 'The page stays reachable from Settings → Skill Manager.',
       'pref.store': 'Custom store directory',
       'pref.store.hint': 'New and imported skills are saved here. Leave empty to use the user skill directory.',
       'pref.store.save': 'Save directory',

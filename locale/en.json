@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Skills manager",
-    "description": "Manage installed Skills from Settings → Skills: automatically scan the default skill roots and custom store directory, then create, edit, enable, disable, and delete them. Drag a skill directory or browse to import SKILL.md together with its resource files. DSH watches file changes and refreshes the catalog automatically. Disabled Skills are excluded from subsequent model catalogs and cannot be loaded into context. The page also configures the custom store directory and the optional Skills shortcut in the DSH left sidebar."
+    "title": "Skill Manager",
+    "description": "Manage installed Skills from Settings → Skill Manager: automatically scan the default skill roots and custom store directory, then create, edit, enable, disable, and delete them. Drag a skill directory or browse to import SKILL.md together with its resource files. DSH watches file changes and refreshes the catalog automatically. Disabled Skills are excluded from subsequent model catalogs and cannot be loaded into context. The page also configures the custom store directory and the optional Skill Manager shortcut in the DSH left sidebar."
   }
 }

@@ -2,7 +2,7 @@
 
 [中文](README.md) · **English**
 
-Manage every Skill installed on this machine from **Settings → Skills** in DeepSeek Harness (dsh), with an optional shortcut in the left sidebar. The plugin scans the default skill roots and the custom store directory, and DSH watches file changes so the session catalog refreshes automatically.
+Manage every Skill installed on this machine from **Settings → Skill Manager** in DeepSeek Harness (dsh), with an optional shortcut in the left sidebar. The plugin scans the default skill roots and the custom store directory, and DSH watches file changes so the session catalog refreshes automatically.
 
 ![Skills inventory](assets/screenshot-1.jpg)
 ![Import a skill directory](assets/screenshot-2.jpg)
@@ -14,7 +14,7 @@ Manage every Skill installed on this machine from **Settings → Skills** in Dee
 - Creates, edits, enables, disables, and deletes skills.
 - Imports a complete skill directory by dragging it onto the import window or choosing it through the directory picker, preserving resource files.
 - Sets a custom store directory for new skills.
-- Toggles a Skills shortcut in the left sidebar.
+- Toggles a Skill Manager shortcut in the left sidebar.
 
 ### What the page shows
 
@@ -87,7 +87,7 @@ Installing from source also works: `dsh plugin --profile web add github:tachec/d
 
 > The Desktop app manages its own `desktop` profile, so install it from **Plugins → Add plugin** there instead.
 
-The page appears under **Settings → Skills**; the sidebar shortcut is on by default and can be switched off on the page.
+The page appears under **Settings → Skill Manager**; the sidebar shortcut is on by default and can be switched off on the page.
 
 ## Store directory
 
@@ -101,7 +101,7 @@ When the store directory is empty the page falls back to the user skill director
 
 ## Sidebar shortcut
 
-The switch on the page controls whether a Skills icon appears in the left sidebar. The choice is stored in `~/.dsh/dsh-skills-manage/preferences.json`, with a `localStorage` copy as the boot-time fallback so the icon does not flicker on refresh. Turning the shortcut off does not affect the **Settings → Skills** entry.
+The switch on the page controls whether a Skill Manager entry appears in the left sidebar. The choice is stored in `~/.dsh/dsh-skills-manage/preferences.json`, with a `localStorage` copy as the boot-time fallback so the entry does not flicker on refresh. Turning the shortcut off does not affect the **Settings → Skill Manager** entry.
 
 ## Security
 

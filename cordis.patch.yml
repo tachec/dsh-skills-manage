@@ -1,7 +1,7 @@
 # @tachec/dsh-skills-manage — one Host row: it serves the skill management API
 # on the host's own web server and registers no model-facing tool. The browser
 # half is declared by package.json `dsh.client` and registered into
-# Settings → Skills.
+# Settings → Skill Manager.
 - insert:
     - id: skills-manage
       name: '@tachec/dsh-skills-manage'

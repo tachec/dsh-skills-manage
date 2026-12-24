@@ -129,8 +129,10 @@ assert(typeof ui.__parts.SettingsRoot === 'function', 'primary controls are rend
 
 assert(registrations['settings.section']?.options?.id === 'skills-manage', 'settings section registered')
 assert(registrations['settings.section']?.options?.order === 32, 'settings section order')
+assert(registrations['settings.section']?.options?.label?.() === 'Skill管理器', 'settings section label uses the new name')
 assert(registrations.main?.options?.key === 'skills-manage', 'main panel registered')
 assert(registrations['sidebar.panellist']?.options?.id === 'skills-manage', 'sidebar entry registered by default')
+assert(registrations['sidebar.panellist']?.options?.label?.() === 'Skill管理器', 'sidebar label uses the new name')
 
 // The switch must add and remove the sidebar entry through the module face.
 ui.__parts.setSidebarShortcut(false)
@@ -392,7 +394,7 @@ const settingsHooks = (state, extra = {}) => ({ 1: state, 7: state?.storeDir ?? 
 // 9. The main panel wraps the same surface.
 {
   const view = renderTree(parts.HubPage, {}, settingsHooks(sampleState))
-  assert(view.text.includes('Skills管理'), 'the main panel shows its title')
+  assert(view.text.includes('Skill管理器'), 'the main panel shows its title')
   assert(view.classes.includes('skills-manage-page'), 'the main panel uses the page class')
 }
 

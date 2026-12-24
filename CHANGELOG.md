@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.1
+
+- Changed: the plugin page title, Settings section, sidebar entry and main page
+  heading are now **Skill管理器 / Skill Manager** (previously **Skills管理 /
+  Skills manager** and **Skills**). The bundled locale metadata, READMEs,
+  shortcut copy and patch comments follow the new name.
+
 ## 1.4.0
 
 - Added: DeepSeek Harness 0.4.x support. `engines.dsh` now declares
