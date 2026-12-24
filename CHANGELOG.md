@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0
+
+- Added: DeepSeek Harness 0.4.x support. `engines.dsh` now declares
+  `>=0.2.2-rc.1 <0.3.0 || ^0.3.0-rc.2 || ^0.4.0-alpha.1`.
+- Verified the Host route gate, the `ctx.skills` store provider and snapshot
+  contract, and the Client slots and locale services against DSH 0.4.0-alpha.1;
+  no Host or browser logic had to change for the upgrade.
+
 ## 1.3.1
 
 - Fixed: Settings actions failed with `not-admitted` on DSH 0.3.0-rc.2. The

@@ -27,6 +27,14 @@ Scanning the disk directly is intentional: the official filesystem provider is u
 
 Each skill shows its name, description, source directory, actual file path, and whether it is enabled. The **Scanned directories** section lists the exact paths used for the last scan so you can verify them.
 
+## Compatibility
+
+| Item | Requirement |
+| --- | --- |
+| DeepSeek Harness | `>=0.2.2-rc.1 <0.3.0 \|\| ^0.3.0-rc.2 \|\| ^0.4.0-alpha.1` |
+| Surface | Web and Desktop GUI |
+| Node.js | `>=22` (provided by DSH; nothing extra to install) |
+
 ### What you can do
 
 | Action | Behavior |
